@@ -1,0 +1,143 @@
+/* ---------------------- */
+/* NAVBAR MAIN CONTAINER  */
+/* ---------------------- */
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: #0d1117;
+  position: relative;
+  z-index: 2000;
+  height: 60px;
+}
+
+/* ---------------------- */
+/* LOGO                   */
+/* ---------------------- */
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: #3b82f6;
+  letter-spacing: 0.5px;
+}
+
+/* ---------------------- */
+/* DESKTOP LINKS          */
+/* ---------------------- */
+.links {
+  display: flex;
+}
+
+.links ul {
+  display: flex;
+  list-style: none;
+  gap: 22px;
+  align-items: center;
+}
+
+.links ul li .routes {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 16px;
+  transition: 0.2s ease;
+}
+
+.links ul li .routes:hover {
+  color: #3b82f6;
+  text-decoration: underline;
+}
+
+/* Active page */
+.active-comp {
+  color: #3b82f6 !important;
+  text-decoration: underline;
+}
+
+/* ---------------------- */
+/* DESKTOP PROFILE ICON   */
+/* ---------------------- */
+.user-profile {
+  cursor: pointer;
+  border-radius: 50%;
+  padding: 6px 8px;
+  background: #3b82f6;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.4);
+  transition: 0.3s ease;
+}
+
+.user-profile:hover {
+  background: #000;
+  color: #3b82f6;
+}
+
+/* ---------------------- */
+/* HAMBURGER ICON         */
+/* ---------------------- */
+.ham-icon {
+  display: none;
+  cursor: pointer;
+}
+
+/* ---------------------- */
+/* MOBILE MENU            */
+/* ---------------------- */
+@media (max-width: 768px) {
+  .links {
+    display: none;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    background: #0d1117;
+    width: 100%;
+    padding: 20px 0;
+    border-top: 1px solid #1f2937;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  }
+
+  .links.active {
+    display: block;
+    animation: slideDown 0.25s ease-out;
+  }
+
+  @keyframes slideDown {
+    0% { opacity: 0; transform: translateY(-10px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  .links ul {
+    flex-direction: column;
+    gap: 18px;
+    text-align: center;
+  }
+
+  .links ul li .routes {
+    color: #ffffff;
+    font-size: 18px;
+  }
+
+  .user-profile {
+    display: none;
+  }
+
+  .ham-icon {
+    display: block;
+  }
+
+  .mobile-user {
+    padding-top: 10px;
+    border-top: 1px solid #2a2a2a;
+    margin-top: 10px;
+  }
+
+  .mobile-user svg {
+    color: #fff;
+  }
+}
+
+/* Fix for hiding mobile-user on desktop */
+@media (min-width: 769px) {
+  .mobile-user {
+    display: none;
+  }
+}

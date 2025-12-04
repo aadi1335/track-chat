@@ -1,0 +1,100 @@
+.help-container {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  padding: 2rem;
+  max-width: 1000px;
+  margin: auto;
+}
+
+/* Hero Section */
+.help-hero {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.help-hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  color: #2c3e50;
+}
+
+.help-hero p {
+  color: #555;
+  margin-bottom: 1.5rem;
+}
+
+.help-search {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.help-search input {
+  padding: 0.7rem;
+  width: 60%;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.help-search button {
+  padding: 0.7rem 1.2rem;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.help-search button:hover {
+  background: #0056b3;
+}
+
+/* FAQ Section */
+.faq-section h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #2c3e50;
+}
+
+.faq-list {
+  max-width: 700px;
+  margin: auto;
+}
+
+.faq-item {
+  border-bottom: 1px solid #ddd;
+  padding: 1rem 0;
+  cursor: pointer;
+}
+
+.faq-question {
+  font-weight: 600;
+  color: #333;
+}
+
+.faq-answer {
+  margin-top: 0.5rem;
+  color: #555;
+}
+
+/* Contact Support */
+.contact-support {
+  text-align: center;
+  margin-top: 3rem;
+  padding: 2rem;
+  background: #f8f9fa;
+  border-radius: 10px;
+}
+
+.support-btn {
+  margin-top: 1rem;
+  padding: 0.8rem 1.5rem;
+  background: #28a745;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.support-btn:hover {
+  background: #1e7e34;
+}

@@ -1,0 +1,175 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.match-box {
+    display: flex;
+    justify-content: space-between;
+    height: 92vh;
+}
+
+.chat-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.btn {
+    margin-top: 20px;
+    text-decoration: none;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  margin: 00px 10px 10px 0px;
+  border-radius: 8px;
+  background-color: #2563eb;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.inp {
+    padding: 0.7rem;
+  width: 60%;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.unique-key {
+    display: flex;
+    gap: 20px;
+}
+
+.chat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+  .left-sidebar,
+  .right-sidebar {
+    display: none;
+  }
+  
+  .chat-area {
+    display: none;
+  }
+  
+  .match-box {
+    height: auto;
+    min-height: 100vh;
+    flex-direction: column;
+    padding: 20px;
+  }
+  
+  .mobile-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+  }
+  
+  .mobile-card {
+    border: 1px solid #ccc;
+    border-radius: 15px;
+    padding: 20px;
+    background: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .user-card,
+  .client-card {
+    text-align: center;
+  }
+  
+  .user-logo img,
+  .client-logo img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 15px;
+  }
+  
+  .user-info h4,
+  .client-info h4 {
+    margin-bottom: 10px;
+    color: #333;
+  }
+  
+  .user-bio,
+  .client-bio {
+    color: #666;
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+  
+  .user-key,
+  .client-key {
+    background: #f5f5f5;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-family: monospace;
+    margin-top: 10px;
+  }
+  
+  .chat-card-mobile {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .chat-card-mobile .unique-key {
+    flex-direction: column;
+    width: 100%;
+    align-items: center;
+  }
+  
+  .chat-card-mobile .inp {
+    width: 100%;
+    max-width: 300px;
+  }
+  
+  .loading,
+  .no-client {
+    text-align: center;
+    color: #666;
+    padding: 20px;
+  }
+  
+  .btns {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .btn {
+    margin: 5px;
+    flex: 1;
+    min-width: 120px;
+    max-width: 150px;
+  }
+}
+
+/* Desktop Styles */
+@media (min-width: 769px) {
+  .mobile-cards {
+    display: none;
+  }
+}
+
+

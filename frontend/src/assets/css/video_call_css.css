@@ -1,0 +1,309 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.video-call-section {
+  display: flex;
+  justify-content: space-between;
+  height: 92vh;
+  color: white;
+  overflow: hidden; /* Prevent overall overflow */
+}
+
+/* MAIN CALL CONTAINER */
+.video-call-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  position: relative;
+  overflow: hidden; /* Prevent container overflow */
+}
+
+/* REMOTE VIDEO FULL SCREEN AREA */
+.main-video-area {
+  flex: 1;
+  background: #000;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* TEMP PLACEHOLDER */
+.remote-video-placeholder {
+  width: 100%;
+  height: 100%;
+  background: #1c1c1c;
+  border-radius: 12px;
+  color: #aaa;
+  font-size: 22px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* LOCAL CAMERA SMALL WINDOW */
+.local-video-small {
+  width: 170px;
+  height: 120px;
+  background: #222;
+  border: 2px solid #333;
+  border-radius: 10px;
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  color: #bbb;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+  overflow: hidden; /* Prevent content overflow */
+}
+
+/* Video element inside local video container */
+.local-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ensure video fits container */
+  border-radius: 8px;
+}
+
+/* Camera permission prompt */
+.camera-permission-prompt {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  text-align: center;
+  z-index: 10;
+}
+
+.camera-permission-prompt p {
+  font-size: 12px;
+  margin-bottom: 8px;
+  color: #fff;
+}
+
+.start-camera-btn {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.start-camera-btn:hover {
+  background: #0056b3;
+}
+
+/* Error message */
+.error-message {
+  background: #ff4444;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 5px;
+  margin: 10px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.retry-btn {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.retry-btn:hover {
+  background: #0056b3;
+}
+
+/* CALL CONTROL BUTTONS */
+.call-controls {
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap; /* Allow buttons to wrap on small screens */
+  padding: 0 10px;
+}
+
+/* Individual Button */
+.control-btn {
+  width: 55px;
+  height: 55px;
+  border: none;
+  border-radius: 50%;
+  background: #242424;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 0.25s;
+  font-size: 22px;
+  color: #fff;
+}
+
+.control-btn:hover {
+  background: #333;
+}
+
+/* Muted state */
+.control-btn.muted {
+  background: #6b1515;
+}
+
+.control-btn.muted:hover {
+  background: #8b3535;
+}
+
+/* Screen share active state */
+.control-btn.screen.active {
+  background: #156b15;
+}
+
+.control-btn.screen.active:hover {
+  background: #358b35;
+}
+
+/* Start camera button in controls */
+.control-btn.start-camera {
+  background: #28a745;
+  color: white;
+  font-size: 12px;
+  padding: 0 8px;
+}
+
+.control-btn.start-camera:hover {
+  background: #218838;
+}
+
+/* End Call Button */
+.end-call {
+  background: #6b1515 !important;
+}
+
+.end-call:hover {
+  background: #aa4747 !important;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .video-call-section {
+    height: 100vh;
+    flex-direction: column;
+  }
+  
+  .local-video-small {
+    width: 120px;
+    height: 90px;
+    bottom: 10px;
+    right: 10px;
+  }
+  
+  .call-controls {
+    gap: 10px;
+    padding: 0 5px;
+  }
+  
+  .control-btn {
+    width: 50px;
+    height: 50px;
+    font-size: 18px;
+  }
+  
+  .camera-permission-prompt p {
+    font-size: 10px;
+  }
+  
+  .start-camera-btn {
+    font-size: 10px;
+    padding: 4px 8px;
+  }
+}
+
+
+
+.local-video-small {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 200px;
+  height: 150px;
+  background: #2a2a2a;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid #fff;
+  z-index: 10;
+}
+
+.local-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+/* Hide sidebars on mobile */
+@media (max-width: 1000px) {
+  .video-call-section > :first-child,  /* SideBar */
+  .video-call-section > :last-child {  /* OtherSideBar */
+    display: none;
+  }
+  
+  .video-call-container {
+    width: 100% !important;
+  }
+}
+
+
+
+.debug-panel {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 10px;
+  border-radius: 5px;
+  max-width: 400px;
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 1000;
+  font-size: 12px;
+}
+
+.debug-panel h4 {
+  margin: 0 0 5px 0;
+  color: #4CAF50;
+}
+
+.debug-logs {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.debug-log {
+  padding: 2px 0;
+  border-bottom: 1px solid #333;
+  font-family: monospace;
+}

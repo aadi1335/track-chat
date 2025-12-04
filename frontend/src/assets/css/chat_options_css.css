@@ -1,0 +1,171 @@
+:root {
+  --primary-color: #2563eb;
+  --secondary-color: #16cf7c;
+  --background-color: #f8fafc;
+  --sidebar-width: 270px;
+  --transition-speed: 0.3s;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+/* Main Content */
+.content {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--background-color);
+  padding: 20px;
+}
+
+.content .options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+  width: 100%;
+  max-width: 800px;
+}
+
+.option-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.option-item:hover {
+  transform: translateY(-5px);
+}
+
+.content .options .chat-types {
+  padding: 25px;
+  background: linear-gradient(135deg, var(--primary-color), #1e40af);
+  color: white;
+  border-radius: 20px;
+  transition: all 0.4s ease;
+  border: none;
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
+}
+
+.content .options .chat-types:hover {
+  transform: scale(1.05);
+  box-shadow: 0 15px 35px rgba(37, 99, 235, 0.4);
+}
+
+.option-item span {
+  font-weight: 600;
+  color: #374151;
+  font-size: 1.1rem;
+}
+
+/* Sidebar Toggle Option - Hidden on desktop */
+.sidebar-toggle {
+  display: none;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 1024px) {
+  .content .options {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .overlay {
+    display: block;
+  }
+
+  .chat {
+    height: 100vh;
+  }
+
+  .side-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    transform: translateX(-100%);
+    border-radius: 0;
+    border-top-right-radius: 25px;
+    border-bottom-right-radius: 25px;
+    box-shadow: 5px 0 25px rgba(0,0,0,0.2);
+  }
+
+  .side-bar.open {
+    transform: translateX(0);
+  }
+
+  .content .options {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 500px;
+    gap: 25px;
+  }
+
+  /* Show sidebar toggle on mobile */
+  .sidebar-toggle {
+    display: flex !important;
+  }
+
+  .content .options .chat-types {
+    padding: 20px;
+    width: 120px;
+    height: 120px;
+  }
+
+  .option-item span {
+    font-size: 1rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .side-bar {
+    width: 85vw;
+    max-width: 300px;
+  }
+
+  .side-bar .profile .logo {
+    width: 100px;
+    height: 100px;
+  }
+
+  .side-bar .profile .username {
+    font-size: 1.2rem;
+  }
+
+  .content {
+    padding: 15px;
+  }
+
+  .content .options {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .content .options .chat-types {
+    width: 100px;
+    height: 100px;
+    padding: 18px;
+  }
+}
+
+/* Animation for better UX */
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.side-bar.open {
+  animation: slideIn 0.3s ease-out;
+}
