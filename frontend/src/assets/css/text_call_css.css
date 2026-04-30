@@ -99,3 +99,8 @@
 .send-btn:hover {
   background: #0a53d9;
 }
+
+.message-time {
+  font-size: 10px;
+  margin-top: 3px;
+}

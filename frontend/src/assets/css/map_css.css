@@ -286,3 +286,43 @@
   }
 }
 
+
+
+
+
+
+
+.map-search-box {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  z-index: 1000;
+  display: flex;
+  gap: 8px;
+}
+
+.map-search-box input {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #aaa;
+  outline: none;
+  width: 250px;
+}
+
+.map-search-box button {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  background: #000;
+  color: white;
+  cursor: pointer;
+}
+
+.map-error {
+  position: absolute;
+  top: 60px;
+  left: 20px;
+  color: red;
+  z-index: 1000;
+  font-weight: bold;
+}

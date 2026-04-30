@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import "../assets/css/hero_css.css"
 import chatImg from "../assets/img/chat1.png"
 
+
 const Hero = () => {
   return (
     <>
@@ -18,7 +19,8 @@ const Hero = () => {
           <Link to='/chat?region=local' className="cta-btn" id='quick-start' title='Talk with strangers'>
             Start Chat
           </Link>
-          <button className="cta-btn" id='demo' title='Tour for the website'>Start Demo</button>
+          <button className="cta-btn" id='demo' title='Tour for the website' onClick={() => window.startHomeTour()}
+>Start Demo</button>
         </div>
 
         <div className="hero-image">

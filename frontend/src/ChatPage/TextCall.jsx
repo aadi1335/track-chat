@@ -13,7 +13,7 @@ const TextCall = () => {
   const messagesEndRef = useRef(null);
 
   useEffect(() => {
-    const newSocket = io("http://192.168.1.4:5000");
+    const newSocket = io(`http://${import.meta.env.VITE_API_HOST}:${import.meta.env.VITE_API_PORT}`);
     setSocket(newSocket);
 
     const userId = `user_${Math.random().toString(36).substr(2, 9)}`;
@@ -58,7 +58,7 @@ const TextCall = () => {
               key={msg.id} 
               className={`message ${msg.userId === socket?.id ? "sent" : "received"}`}
             >
-              <div className="message-sender">{msg.username}</div>
+              {/* <div className="message-sender">{msg.username}</div> */}
               {msg.message}
               <div className="message-time">
                 {new Date(msg.timestamp).toLocaleTimeString()}

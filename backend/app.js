@@ -81,7 +81,7 @@ app.get("/api/trackchat/user/:key", (req, res) => {
 });
 
 // ---- Start Server ----
-const HOST = "192.168.1.5";
+const HOST = "192.168.11.37";
 const PORT = 5000;
 server.listen(PORT, HOST, () => {
   console.log(`Server started at http://${HOST}:${PORT}`);

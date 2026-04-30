@@ -16,8 +16,64 @@ import {
   Route,
   useLocation,
 } from "react-router-dom";
+import { driver } from "driver.js";
+import "driver.js/dist/driver.css";
+
 
 const AppContent = () => {
+  useEffect(() => {
+  window.startHomeTour = () => {
+    const tour = driver({
+      showProgress: true,
+      steps: [
+        {
+          element: "#nav-home",
+          popover: {
+            title: "Home Button",
+            description: "Click here to go back to the homepage.",
+            position: "bottom"
+          }
+        },
+        {
+          element: "#nav-chat",
+          popover: {
+            title: "Chat button",
+            description: "Redirects you to chat page for various chat option",
+            position: "bottom"
+          }
+        },
+        {
+          element: "#nav-map",
+          popover: {
+            title: "Map button",
+            description: "Help you cheks users location by key",
+            position: "bottom"
+          }
+        },
+        {
+          element: "#nav-profile",
+          popover: {
+            title: "Profile",
+            description: "Update your profile anytime",
+            position: "bottom"
+          }
+        },
+        {
+          element: "#quick-start",
+          popover: {
+            title: "Start Chat",
+            description: "Start chatting instantly with strangers.",
+            position: "right"
+          }
+        }
+      ]
+    });
+
+    tour.drive();
+  };
+}, []);
+
+
   const addr = useLocation();
   const page = addr.pathname;
 

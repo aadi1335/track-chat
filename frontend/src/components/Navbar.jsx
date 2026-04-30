@@ -52,11 +52,10 @@ const Navbar = (props) => {
         {/* Links */}
         <div className={`links ${isOpen ? "active" : ""}`}>
           <ul>
-            <li><Link to='/' className={props.activePage === "/" ? "active-comp" : "routes"} >Home</Link></li>
-            <li><Link to='/Map' className={props.activePage === "/Map" ? "active-comp" : "routes"}>Map</Link></li>
-            <li><Link to='/chat' className={props.activePage.startsWith("/chat") ? "active-comp" : "routes"}>Chat</Link></li>
-            <li><Link to='/My-contacts' className={props.activePage === "/My-contacts" ? "active-comp" : "routes"}>MyContacts</Link></li>
-            <li><Link to='/Help' className={props.activePage === "/Help" ? "active-comp" : "routes"}>Help</Link></li>
+            <li id='nav-home'><Link to='/' className={props.activePage === "/" ? "active-comp" : "routes"} >Home</Link></li>
+            <li id='nav-chat'><Link to='/chat' className={props.activePage.startsWith("/chat") ? "active-comp" : "routes"}>Chat</Link></li>
+            <li id='nav-map'><Link to='/Map' className={props.activePage === "/Map" ? "active-comp" : "routes"}>ViewLocation</Link></li>
+            <li id='nav-help'><Link to='/Help' className={props.activePage === "/Help" ? "active-comp" : "routes"}>Help</Link></li>
             <li className="mobile-user">
               <FaUser size={22} onClick={() => {
                 handleProfileClick(); 
@@ -67,7 +66,7 @@ const Navbar = (props) => {
         </div>
 
         {/* Desktop user icon */}
-        <div className="user-profile" title='User Profile' onClick={handleProfileClick}>
+        <div id='nav-profile' className="user-profile" title='User Profile' onClick={handleProfileClick}>
           <FaUser size={22}/>
         </div>
 
